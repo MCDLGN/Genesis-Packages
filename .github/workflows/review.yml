@@ -1,0 +1,51 @@
+name: Review
+on:
+  workflow_dispatch:
+    inputs:
+      issue:
+        description: Public application issue number
+        required: true
+        type: string
+permissions: {}
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Fetch fixed revision and check package digest
+        env:
+          ISSUE: ${{ inputs.issue }}
+        shell: python
+        run: |
+          import os, re, json, hashlib, subprocess
+          from pathlib import Path
+          def fetch(url, name, limit):
+              subprocess.run(['curl','-fsSL','--proto','=https','--max-time','60','--max-filesize',str(limit),'-o',name,url],check=True)
+              data = Path(name).read_bytes()
+              if not 0 < len(data) <= limit:
+                  raise ValueError(name)
+              return data
+          issue = os.environ['ISSUE']
+          if not re.fullmatch('[1-9][0-9]{0,8}', issue):
+              raise ValueError('issue')
+          data = json.loads(fetch(f'https://api.github.com/repos/MCDLGN/Genesis-Packages/issues/{issue}', 'issue.json', 200000))
+          match = re.match(r'Repository: ([\w-]+/[\w.-]+)\nCommit: ([a-fA-F0-9]{40})\nPackage: (https://github.com/\1/releases/download/[\w.-]+/[\w.-]+\.gpk)\nSHA256: ([a-fA-F0-9]{64})(?:\n|$)',data['body'].replace('\r',''),re.ASCII)
+          if not match or 'pull_request' in data or '/..' in match[3] or '/./' in match[3]:
+              raise ValueError('invalid submission')
+          repo, commit, asset, digest = match.groups()
+          src = fetch(f'https://codeload.github.com/{repo}/zip/{commit}', 'source.zip', 25*1024*1024)
+          pkg = fetch(asset, 'package.gpk', 73728)
+          if hashlib.sha256(pkg).hexdigest() != digest.lower() or not pkg.startswith(b'\x7fELF\x02\x01') or pkg[16:20] != b'\x02\x00\x3e\x00':
+              raise ValueError('wrong digest or format')
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as log:
+              print(f'Issue #{issue} · `{repo}` · `{commit}`\n\n`{asset}`\n\nSHA256 `{digest}`\n\nSource ZIP `{hashlib.sha256(src).hexdigest()}`',file=log)
+      - name: Update ClamAV
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y clamav
+          sudo systemctl stop clamav-freshclam
+          sudo freshclam
+      - name: Scan without executing submissions
+        run: |
+          clamscan --alert-exceeds-max=yes --alert-encrypted=yes --fail-if-cvd-older-than=3 source.zip package.gpk
+          echo 'No signature matches. Manual review and a reproducible build are still required.' >> "$GITHUB_STEP_SUMMARY"

@@ -1,5 +1,7 @@
 # Genesis Packages
 
+[Submit an application](https://mcdlgn.github.io/Genesis-Packages/) · [Review policy](REVIEW.md)
+
 Official Genesis x86_64 package sources and build recipes. Each package lives in `core/<name>/` with its own Makefile. Original code is MIT licensed.
 
 Clone this repository into `packages/` inside the Genesis checkout. Run `make` here with NASM and GNU ld installed. To build a signed release with GPM, run:
