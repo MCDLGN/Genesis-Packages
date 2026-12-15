@@ -3,25 +3,41 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Genesis · Модерация приложений</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#0a1018;color:#eef3fc;font:16px/1.5 system-ui}main{max-width:760px;margin:auto;padding:36px 20px}header{display:flex;justify-content:space-between;align-items:center;gap:12px}strong{letter-spacing:.18em}a,small{color:#86e5cd}h1{font-size:clamp(32px,6vw,52px);line-height:1.08;margin:56px 0 16px}p{color:#bac7d9}form{background:#121d2b;padding:clamp(16px,4vw,32px);border:1px solid #29394e;border-radius:20px;display:grid;gap:18px;margin:32px 0}input,textarea,button{display:block;width:100%;font:inherit;border:1px solid #435369;border-radius:8px;padding:12px;background:#0a1018;color:inherit;margin-top:6px}button{background:#86e5cd;color:#09241f;font-weight:700;cursor:pointer}input:focus,textarea:focus,button:focus{outline:2px solid #86e5cd}small{font-size:14px}
-</style>
+<link rel="icon" href="genesis.svg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="style.css">
+<header>
+  <div class="brand"><img src="genesis.svg" width="36" height="36" alt=""><b>Genesis</b> Packages</div>
+  <nav>
+    <a href="https://github.com/MCDLGN/Genesis-Packages/blob/main/REVIEW.md">Правила проверки</a>
+    <a href="https://github.com/MCDLGN/Genesis-Packages/issues">Очередь заявок ↗</a>
+  </nav>
+</header>
 <main>
-<header><strong>GENESIS / GPM</strong><a href="https://github.com/MCDLGN/Genesis-Packages/issues">Очередь заявок ↗</a></header>
-<h1>Предложить приложение</h1>
-<p>Бесплатно для разработчиков Genesis. Заполните форму и подтвердите создание публичной заявки в GitHub. Нужен аккаунт GitHub. Не указывайте секреты или закрытый код.</p>
+<section>
+  <h1>Предложить приложение</h1>
+  <p>Подача заявки в каталог Genesis бесплатна. Нужен аккаунт GitHub и готовый пакет для Genesis x86-64.</p>
+  <aside>
+    <h2>Как проходит проверка</h2>
+    <ol>
+      <li>Заполните форму и подтвердите создание публичной заявки на GitHub.</li>
+      <li>Модератор проверит исходный код, пакет и права на распространение.</li>
+      <li>Решение или вопросы появятся в вашей заявке.</li>
+    </ol>
+  </aside>
+</section>
 <form id="submission">
-<label>Имя приложения и версия<input name="app" placeholder="Netcheck 0.1.0" required maxlength="64"></label>
-<label>Публичный репозиторий GitHub<input name="repo" placeholder="owner/project" pattern="[a-zA-Z0-9\-]+/[a-zA-Z0-9_.\-]+" required maxlength="140"></label>
-<label>Коммит исходников · 40 символов<input name="commit" pattern="[0-9a-fA-F]{40}" required></label>
-<label>Ссылка на пакет в GitHub Releases этого проекта<input type="url" name="asset" placeholder="https://github.com/owner/project/releases/download/v1/app.gpk" required maxlength="300"></label>
-<label>SHA-256 пакета<input name="digest" pattern="[0-9a-fA-F]{64}" required></label>
-<label>Назначение, лицензия, права на распространение, зависимости, команды сборки и необходимые разрешения<textarea name="details" rows="5" required maxlength="600"></textarea></label>
-<small>Модератор проверит происхождение, исходники и пакет. Подача заявки не означает публикацию.</small>
-<button>Открыть заявку в GitHub →</button>
+  <h2>Данные приложения</h2>
+  <label>Название и версия<input name="app" placeholder="Netcheck 0.1.0" required maxlength="64"></label>
+  <label>Публичный репозиторий GitHub<input name="repo" placeholder="owner/project" pattern="[a-zA-Z0-9\-]+/[a-zA-Z0-9_.\-]+" required maxlength="140"></label>
+  <label>Коммит исходников<input name="commit" placeholder="40 символов" pattern="[0-9a-fA-F]{40}" required></label>
+  <label>Ссылка на пакет в GitHub Releases<input type="url" name="asset" placeholder="https://github.com/owner/project/releases/download/v1/app.gpk" required maxlength="300"></label>
+  <label>SHA-256 пакета<input name="digest" placeholder="64 символа" pattern="[0-9a-fA-F]{64}" required></label>
+  <label>Описание для модератора<textarea name="details" rows="4" required maxlength="600" placeholder="Назначение, лицензия, права на распространение, зависимости, команды сборки и необходимые разрешения"></textarea></label>
+  <small>Для стороннего продукта укажите связь с правообладателем. Отметьте, если это неофициальный порт. Не публикуйте секреты и закрытый код.</small>
+  <button>Продолжить на GitHub <span aria-hidden="true">→</span></button>
 </form>
-<p>Для сторонних продуктов укажите связь с правообладателем. Неофициальные порты должны быть явно обозначены. Принимаются только приложения для Genesis x86-64.</p>
-<a href="https://github.com/MCDLGN/Genesis-Packages/blob/main/REVIEW.md">Правила проверки</a>
 </main>
 <script>
 document.querySelector('form').onsubmit = event => {

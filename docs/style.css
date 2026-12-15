@@ -1,0 +1,52 @@
+* { box-sizing: border-box }
+body {
+  margin: auto;
+  padding: 0 5vw;
+  max-width: 1280px;
+  background: #ededed;
+  color: #202020;
+  font: 16px/1.5 "IBM Plex Sans", sans-serif;
+}
+header, .brand, nav, button { display: flex; align-items: center }
+header { justify-content: space-between; padding: 25px 0; border-bottom: 1px solid #aaa }
+.brand { font-size: 21px; gap: 5px; letter-spacing: -.5px }
+.brand img { margin-right: 7px }
+b { font-weight: 600 }
+nav { gap: 28px; font-size: 15px }
+a { color: inherit; text-decoration: none }
+a:hover { text-decoration: underline; text-underline-offset: 4px }
+main { display: grid; grid-template-columns: 2fr 3fr; gap: 8%; padding: 64px 0 80px }
+h1 { margin: 0; font-size: clamp(40px, 4.5vw, 62px); font-weight: 500; letter-spacing: -.045em; line-height: 1.04 }
+h2 { margin: 0; font-size: 21px; font-weight: 500; letter-spacing: -.02em }
+p { margin: 24px 0 0; font-size: 18px }
+p, ol, small { color: #505050 }
+aside { margin-top: 56px; padding-top: 20px; border-top: 1px solid #bbb }
+ol { padding: 0; list-style: none }
+li { display: grid; grid-template-columns: 36px 1fr; margin-top: 18px; counter-increment: list-item }
+li::before { content: counter(list-item, decimal-leading-zero); font-variant-numeric: tabular-nums }
+form { min-width: 0; display: grid; grid-template-columns: 100%; gap: 18px }
+label { font-size: 15px; font-weight: 500 }
+input, textarea, button {
+  width: 100%;
+  border: 0;
+  border-radius: 0;
+  font: 400 16px/1.4 "IBM Plex Sans", sans-serif;
+  padding: 12px 14px;
+}
+input, textarea { display: block; background: #fafafa; color: inherit; margin-top: 6px; border-bottom: 1px solid #888 }
+textarea { resize: vertical }
+::placeholder { color: #686868; opacity: 1 }
+:focus-visible { outline: 2px solid #222; outline-offset: 2px }
+small { font-size: 14px }
+button { justify-content: space-between; cursor: pointer; background: #242424; color: white; padding: 13px 20px }
+button:hover { background: #414141 }
+button span { font-size: 22px }
+@media (max-width: 800px) {
+  header { flex-wrap: wrap; gap: 18px; padding: 20px 0 }
+  nav { gap: 16px; font-size: 14px }
+  main { grid-template-columns: 100%; gap: 32px; padding: 36px 0 }
+  section { display: contents }
+  aside { order: 1; margin: 8px 0 0 }
+  p { margin: -12px 0 0 }
+  h1 { font-size: clamp(34px, 8vw, 46px) }
+}
