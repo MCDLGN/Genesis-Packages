@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       issue:
-        description: Public application issue number
+        description: Public application issue number or selftest
         required: true
         type: string
 permissions: {}
@@ -26,9 +26,12 @@ jobs:
                   raise ValueError(name)
               return data
           issue = os.environ['ISSUE']
-          if not re.fullmatch('[1-9][0-9]{0,8}', issue):
+          if issue == 'selftest':
+              data = {'body': 'Repository: MCDLGN/Genesis-Packages\nCommit: 26f66e6cc466345ca033b906354314588f2f6771\nPackage: https://github.com/MCDLGN/Genesis-Packages/releases/download/v0.1.0/netcheck-0.1.0-x86_64.gpk\nSHA256: ebb8db1899af6108cd069c1afea8ca04b52aa430f74f42beaf55ded39ed264f5'}
+          elif re.fullmatch('[1-9][0-9]{0,8}', issue):
+              data = json.loads(fetch(f'https://api.github.com/repos/MCDLGN/Genesis-Packages/issues/{issue}', 'issue.json', 200000))
+          else:
               raise ValueError('issue')
-          data = json.loads(fetch(f'https://api.github.com/repos/MCDLGN/Genesis-Packages/issues/{issue}', 'issue.json', 200000))
           match = re.match(r'Repository: ([\w-]+/[\w.-]+)\nCommit: ([a-fA-F0-9]{40})\nPackage: (https://github.com/\1/releases/download/[\w.-]+/[\w.-]+\.gpk)\nSHA256: ([a-fA-F0-9]{64})(?:\n|$)',data['body'].replace('\r',''),re.ASCII)
           if not match or 'pull_request' in data or '/..' in match[3] or '/./' in match[3]:
               raise ValueError('invalid submission')
